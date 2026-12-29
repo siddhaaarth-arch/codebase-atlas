@@ -27,13 +27,13 @@ suite("splitCommandLine", () => {
         assert.deepEqual(splitCommandLine("   "), []);
         assert.deepEqual(splitCommandLine(`echo ""`), ["echo", ""]);
         assert.deepEqual(splitCommandLine(String.raw`echo hello\ world`), ["echo", "hello world"]);
-        assert.deepEqual(splitCommandLine(String.raw`echo quote\\"inside`), ["echo", 'quote"inside']);
-        assert.deepEqual(splitCommandLine(String.raw`echo path\\name`), ["echo", "pathname"]);
+        assert.deepEqual(splitCommandLine(String.raw\`echo quote\"inside\`), ["echo", 'quote"inside']);
+        assert.deepEqual(splitCommandLine(String.raw\`echo path\name\`), ["echo", "pathname"]);
     });
 
     test("rejects unterminated quotes and trailing escapes", () => {
         assert.throws(() => splitCommandLine(`echo "oops`), /unterminated quote/);
-        assert.throws(() => splitCommandLine(String.raw`echo trailing\\`), /incomplete escape/);
+        assert.throws(() => splitCommandLine(String.raw\`echo trailing\\\`), /incomplete escape/);
     });
 
     test("formats commands for display", () => {
