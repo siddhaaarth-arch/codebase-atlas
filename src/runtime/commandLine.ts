@@ -33,6 +33,13 @@ export function splitCommandLine(input: string): string[] {
         if (character === '"' || character === "'") {
             quote = character;
             hasToken = true;
+        } else if (character === '\\') {
+            if (i + 1 >= input.length) {
+                throw new Error('The command ends with an incomplete escape.');
+            }
+
+            current += input[++i];
+            hasToken = true;
         } else if (/\s/.test(character)) {
             if (hasToken) {
                 args.push(current);
